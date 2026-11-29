@@ -1,5 +1,10 @@
 # astral-template-nova
 
+[![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net)
+[![Version](https://img.shields.io/badge/version-1.2.0-blue)](./CHANGELOG.md)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Tests](https://img.shields.io/badge/tests-PHPUnit-9933CC)](./phpunit.xml)
+
 Layouts et partials PHP pour intégrer **Astral Nova CSS** (contrat **Premium 1.5**) dans les applications Astral.
 
 ## État
