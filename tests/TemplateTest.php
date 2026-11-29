@@ -17,6 +17,20 @@ final class TemplateTest extends TestCase
         }
     }
 
+    public function testLayoutsExposePremium15Contract(): void
+    {
+        foreach (['admin', 'marketing', 'auth'] as $layout) {
+            $source = (string) file_get_contents(Template::layoutPath($layout));
+            $this->assertStringContainsString('data-nova-univers=', $source, $layout);
+            $this->assertStringContainsString('data-nova-theme=', $source, $layout);
+            $this->assertStringContainsString('data-nova-mode=', $source, $layout);
+            $this->assertStringContainsString('data-nova-canvas=', $source, $layout);
+            $this->assertStringContainsString("'premium'", $source, $layout);
+            $this->assertStringContainsString("'pale'", $source, $layout);
+            $this->assertStringContainsString('Instrument+Serif', $source, $layout);
+        }
+    }
+
     public function testAlertPartialEscapesContent(): void
     {
         $html = Template::partial('alert', ['message' => '<script>x</script>', 'type' => 'success']);

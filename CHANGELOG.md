@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 — Premium 1.5 (2026-11-29)
+
+Aligné sur le contrat **Nova CSS Premium 1.5** (univers / canvas / typo display).  
+Tag Packagist prévu avec **nova-css 1.5.0** et **starter 2.2.2**.
+
+- Layouts `marketing` / `admin` / `auth` : `data-nova-univers` (défaut `premium`), `data-nova-canvas` (défaut `pale`).
+- Défauts : thème `green`, mode `light` (admin n’impose plus `maroon-light` / `system`).
+- Chargement optionnel Instrument Serif si `univers=premium` (`$premiumFont`).
+- Scripts Nova en `type="module"`.
+- Docs `README` + `docs/INTEGRATION.md` mises à jour.
+- `require` Composer : `astral-nova-css` `^1.1` (cible runtime **1.5**).
+
 ## 1.0.0 — Nova Design stable (2026-11-08 / 2026-11-10)
 
 Aligné sur **`astral-nova-css@1.0.0`** et **`astral-nova-icons@1.0.0`**.

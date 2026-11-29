@@ -1,7 +1,7 @@
 {
   "name": "astral-php/astral-template-nova",
-  "version": "1.0.0",
-  "description": "Nova-based layouts and reusable PHP view partials for Astral applications.",
+  "version": "1.2.0",
+  "description": "Nova Premium 1.5 layouts and reusable PHP view partials for Astral applications.",
   "type": "library",
   "license": "MIT",
   "homepage": "https://github.com/astral-php/astral-template-nova",
@@ -19,7 +19,7 @@
   ],
   "require": {
     "php": "^8.3",
-    "astral-php/astral-nova-css": "^1.0",
+    "astral-php/astral-nova-css": "^1.1",
     "astral-php/astral-nova-icons": "^1.0"
   },
   "require-dev": {

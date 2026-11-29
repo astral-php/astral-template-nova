@@ -4,20 +4,37 @@ declare(strict_types=1);
 
 use Astral\TemplateNova\Template;
 
-$theme = $theme ?? 'white';
-$mode = $mode ?? 'system';
+$theme = $theme ?? 'green';
+$mode = $mode ?? 'light';
+$univers = $univers ?? 'premium';
+$canvas = $canvas ?? 'pale';
 $assetBase = rtrim((string) ($novaAssetBase ?? '/vendor/astral-php/astral-nova-css/dist'), '/');
 $links = $marketingNav ?? [['href' => '/', 'label' => 'Accueil'], ['href' => '/docs', 'label' => 'Documentation']];
 $brandLabel = (string) ($brand ?? 'Astral');
 $brandTagline = (string) ($brandTagline ?? '');
+$loadPremiumFont = ($premiumFont ?? true) === true && $univers === 'premium';
 ?>
 <!doctype html>
-<html lang="<?= htmlspecialchars((string) ($lang ?? 'fr'), ENT_QUOTES, 'UTF-8') ?>" data-nova-theme="<?= htmlspecialchars((string) $theme, ENT_QUOTES, 'UTF-8') ?>" data-nova-mode="<?= htmlspecialchars((string) $mode, ENT_QUOTES, 'UTF-8') ?>">
+<html
+    lang="<?= htmlspecialchars((string) ($lang ?? 'fr'), ENT_QUOTES, 'UTF-8') ?>"
+    data-nova-univers="<?= htmlspecialchars((string) $univers, ENT_QUOTES, 'UTF-8') ?>"
+    data-nova-theme="<?= htmlspecialchars((string) $theme, ENT_QUOTES, 'UTF-8') ?>"
+    data-nova-mode="<?= htmlspecialchars((string) $mode, ENT_QUOTES, 'UTF-8') ?>"
+    data-nova-canvas="<?= htmlspecialchars((string) $canvas, ENT_QUOTES, 'UTF-8') ?>"
+>
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title><?= htmlspecialchars((string) ($title ?? 'Astral'), ENT_QUOTES, 'UTF-8') ?></title>
-<?php if (($novaEnabled ?? true) === true): ?><link rel="stylesheet" href="<?= htmlspecialchars((string) ($novaCss ?? $assetBase . '/nova.css'), ENT_QUOTES, 'UTF-8') ?>"><?php endif ?>
-<?php if (!empty($head)): ?><?= $head ?><?php endif ?>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><?= htmlspecialchars((string) ($title ?? 'Astral'), ENT_QUOTES, 'UTF-8') ?></title>
+    <?php if ($loadPremiumFont): ?>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+    <?php endif ?>
+    <?php if (($novaEnabled ?? true) === true): ?>
+        <link rel="stylesheet" href="<?= htmlspecialchars((string) ($novaCss ?? $assetBase . '/nova.css'), ENT_QUOTES, 'UTF-8') ?>">
+    <?php endif ?>
+    <?php if (!empty($head)): ?><?= $head ?><?php endif ?>
 </head>
 <body>
 <a class="nova-skip-link" href="#main-content">Aller au contenu</a>
@@ -50,7 +67,9 @@ $brandTagline = (string) ($brandTagline ?? '');
         <span class="nova-footer-note"><?= htmlspecialchars((string) ($footer ?? 'Propulsé par Astral MVC'), ENT_QUOTES, 'UTF-8') ?></span>
     </div>
 </footer>
-<?php if (!empty($novaJs)): ?><script type="module" src="<?= htmlspecialchars((string) $novaJs, ENT_QUOTES, 'UTF-8') ?>"></script><?php endif ?>
+<?php if (!empty($novaJs)): ?>
+    <script type="module" src="<?= htmlspecialchars((string) $novaJs, ENT_QUOTES, 'UTF-8') ?>"></script>
+<?php endif ?>
 <?php if (!empty($scripts)): ?><?= $scripts ?><?php endif ?>
 </body>
 </html>

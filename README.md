@@ -1,20 +1,18 @@
 # astral-template-nova
 
-Prototype d'intégration d'**Astral Nova CSS** dans Astral Template. Le package reprend volontairement l'organisation et les conventions d'`astral-template` afin de faciliter une future intégration.
+Layouts et partials PHP pour intégrer **Astral Nova CSS** (contrat **Premium 1.5**) dans les applications Astral.
 
 ## État
 
-Version **`1.0.0`** (stable) — layouts `admin`, `marketing`, `auth` et partials Nova (shell mobile, steps, icon API, formulaires).
+Version **`1.2.0`** — layouts `admin`, `marketing`, `auth` calés Premium 1.5 (`univers` + `canvas pale`) et partials Nova (shell mobile, steps, icon API, formulaires).
 
 ## Compatibilité
 
 - PHP `^8.3`.
-- Nova CSS : **`^1.0`** (`nova-header`, marketing, code-window, shell, forms…).
-- Astral Core : compatible avec Astral Core 2.1. Le provider reste optionnel ; le rendu des partials peut être utilisé indépendamment du provider.
+- Nova CSS : **`^1.1`** (cible Premium **1.5** gelée localement — voir `FREEZE.md`).
+- Astral Core : compatible 2.1 / 2.2. Le provider reste optionnel.
 
 ## Installation locale avec Composer
-
-Dans le `composer.json` de l'application de test, ajouter un dépôt path :
 
 ```json
 {
@@ -27,7 +25,7 @@ Dans le `composer.json` de l'application de test, ajouter un dépôt path :
 }
 ```
 
-Puis exécuter `composer update astral-php/astral-template-nova`. Ajuster le chemin relatif selon l'organisation locale.
+Puis `composer update astral-php/astral-template-nova`.
 
 ## Provider Astral
 
@@ -44,15 +42,31 @@ Le provider publie les layouts dans `views/layout/` et les partials dans `views/
 
 ## Utilisation des layouts
 
-Conserver le mécanisme habituel d'Astral Template : `$this->view->setLayout('admin')` ou `marketing`. Les layouts acceptent notamment `title`, `content`, `brand`, `adminNav` ou `marketingNav`, `theme` et `mode`.
+`$this->view->setLayout('admin')` ou `marketing` / `auth`.
 
-Valeurs de thème prises en charge par Nova 0.9 : `white`, `blue`, `maroon-light`, `red`, `indigo`, `orange`, `green`. Modes : `light`, `dark`, `system`.
+Variables principales :
+
+| Variable | Défaut | Rôle |
+|----------|--------|------|
+| `univers` | `premium` | `data-nova-univers` |
+| `theme` | `green` | Palette (`indigo`, `orange`, …) |
+| `mode` | `light` | `light` / `dark` / `system` |
+| `canvas` | `pale` | Fond page pale (ou `brand`) |
+| `premiumFont` | `true` | Instrument Serif si Premium |
+| `novaCss` / `novaJs` / `novaAssetBase` | chemins vendor | Assets Nova |
+
+Exemple Website :
+
+```php
+$theme = 'indigo';
+$univers = 'premium';
+$canvas = 'pale';
+```
 
 ## Assets Nova
 
-Par défaut, les layouts référencent `/vendor/astral-php/astral-nova-css/dist/nova.css`. Cette valeur est remplaçable avec `novaAssetBase` ou `novaCss`. Le JavaScript peut être fourni via `novaJs`. `novaEnabled => false` désactive le chargement CSS par défaut.
-
-Le package ne duplique pas les fichiers de Nova CSS : l'application de test doit rendre les assets Nova accessibles publiquement (copie/build dans `public/assets/nova`, lien de développement ou mécanisme d'assets de l'application).
+Par défaut : `/vendor/astral-php/astral-nova-css/dist/nova.css`.  
+Passer `novaJs` pour charger `nova.js` en module ES. L’app doit exposer les assets publiquement (`public/assets/nova`, lien, etc.).
 
 ## Partials
 
@@ -62,24 +76,11 @@ Le package ne duplique pas les fichiers de Nova CSS : l'application de test doit
 ]) ?>
 ```
 
-Partials inclus : alert, breadcrumb, empty-state, page-header, table, navigation/sidebar, navigation/user-menu, interface/theme-switcher, feedback/flash, feedback/error-page, forms/field, forms/field-error et data/pagination.
+Voir aussi `Template::partial('…')` et `docs/INTEGRATION.md`.
 
 ### Pages d’erreur HTTP
 
-Le partial `feedback/error-page` fournit une présentation commune pour les erreurs HTTP `403`, `404`, `500` et `503`. Chaque application peut personnaliser le titre, le descriptif, la référence de suivi et les liens d’action sans dupliquer le HTML :
-
-```php
-<?= \Astral\TemplateNova\Template::partial('feedback/error-page', [
-    'code' => 404,
-    'title' => 'Cette page a déménagé',
-    'description' => 'Utilisez le bouton ci-dessous pour revenir à l’accueil.',
-    'reference' => $errorReference ?? '',
-    'homeUrl' => '/',
-    'supportUrl' => '/contact',
-]) ?>
-```
-
-Le composant échappe les contenus textuels et n’accepte pour les liens que les URL relatives locales (hors `//`) ou les URL `http`/`https`. Il n’affiche jamais de trace ni de message d’exception : les détails techniques doivent rester dans les journaux serveur.
+Partial `feedback/error-page` pour `403`, `404`, `500`, `503`. Textes échappés ; URLs via `Template::safeUrl()`.
 
 ## Tests
 
@@ -88,42 +89,8 @@ composer install
 composer test
 ```
 
-## Limites du prototype
-
-- Les interactions de menu mobile et de sélecteur de thème doivent être raccordées au JavaScript Nova / à l'application.
-- Le provider Astral est un adaptateur optionnel : le rendu des vues peut être utilisé indépendamment du framework.
-- Les classes utilisées sont celles repérées dans les bundles Nova 0.7 fournis ; une vérification visuelle dans le Playground/application reste nécessaire.
-
 ## Integration notes
 
-- PHP requirement: 8.3 or newer.
-- Package namespace: `Astral\\TemplateNova`.
-- Register `Astral\\TemplateNova\\TemplateServiceProvider::class` in the application's
-  service-provider list after the framework provider is available.
-- The provider publishes package layouts into `views/layout/` and partials into
-  `views/partials/astral-template-nova/`, copying only files that do not already exist.
-- Partial rendering is available through `Astral\\TemplateNova\\Template::partial($name, $data)`.
-- Layout files are intended to be copied and customized by the application; they are not
-  automatically executed by this package's provider.
-
-## Partials disponibles
-
-- `Template::partial('alert', [...])`
-- `Template::partial('breadcrumb', [...])`
-- `Template::partial('empty-state', [...])`
-- `Template::partial('page-header', [...])`
-- `Template::partial('table', [...])`
-- `Template::partial('forms/field', [...])`
-- `Template::partial('forms/field-error', [...])`
-- `Template::partial('feedback/flash', [...])`
-- `Template::partial('feedback/error-page', ['code' => 403|404|500|503, ...])`
-- `Template::partial('data/pagination', [...])`
-- `Template::partial('navigation/sidebar', [...])`
-- `Template::partial('navigation/user-menu', [...])`
-- `Template::partial('interface/theme-switcher', [...])`
-- `Template::partial('interface/icon', ['name' => 'shield', 'size' => 'lg', 'filled' => false])`
-- `Template::partial('interface/hero-illustration', [...])`
-- `Template::partial('interface/feature-card', ['href' => '/login', 'title' => '…', 'text' => '…', 'icon' => 'shield'])`
-- `Template::partial('interface/code-window', ['title' => 'HomeController.php', 'tree' => [...], 'code' => $trustedHighlightedHtml])`
-
-Les valeurs textuelles sont échappées par les partials. Le paramètre `code` de `interface/code-window` est du HTML de coloration syntaxique **fourni par l’application** (contenu de confiance). Les liens générés par les partials passent également par `Template::safeUrl()` : chemins locaux, fragments, paramètres de requête et URL HTTP(S) sont acceptés ; les schémas actifs (`javascript:`) et les URL protocol-relative (`//...`) sont rejetés.
+- Namespace : `Astral\\TemplateNova`.
+- Publication idempotente (pas d’écrasement des overrides app).
+- Layouts destinés à être copiés / personnalisés par l’application.
