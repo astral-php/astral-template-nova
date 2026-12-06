@@ -1,20 +1,20 @@
 # astral-template-nova
 
 [![PHP](https://img.shields.io/badge/PHP-8.3%2B-777BB4?logo=php&logoColor=white)](https://www.php.net)
-[![Version](https://img.shields.io/badge/version-1.2.0-blue)](./CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-1.3.0-blue)](./CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
 [![Tests](https://img.shields.io/badge/tests-PHPUnit-9933CC)](./phpunit.xml)
 
-Layouts et partials PHP pour intégrer **Astral Nova CSS** (contrat **Premium 1.5**) dans les applications Astral.
+Layouts et partials PHP pour intégrer **Astral Nova CSS** (contrat **Premium**, cible **1.6+**) dans les applications Astral.
 
 ## État
 
-Version **`1.2.0`** — layouts `admin`, `marketing`, `auth` calés Premium 1.5 (`univers` + `canvas pale`) et partials Nova (shell mobile, steps, icon API, formulaires).
+Version **`1.3.0`** — layouts `admin`, `marketing`, `auth` calés Premium (`univers` + `canvas pale`) et partials Nova ; require **`astral-nova-css` `^1.6`**.
 
 ## Compatibilité
 
 - PHP `^8.3`.
-- Nova CSS : **`^1.1`** (cible Premium **1.5** gelée localement — voir `FREEZE.md`).
+- Nova CSS : **`^1.6`** (motion / direction disponibles côté CSS ; layouts restent compatibles sans motion).
 - Astral Core : compatible 2.1 / 2.2. Le provider reste optionnel.
 
 ## Installation locale avec Composer

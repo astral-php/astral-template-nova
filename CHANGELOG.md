@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.3.0 — Alignement Nova CSS 1.6 (2026-12-06)
+
+- `require` Composer : `astral-php/astral-nova-css` **`^1.6`** (motion opt-in + direction côté design system).
+- Layouts / partials inchangés fonctionnellement — compatibles avec ou sans `data-nova-motion`.
+- Badges README → **1.3.0**.
+
 ## 1.2.0 — Premium 1.5 (2026-11-29)
 
 Aligné sur le contrat **Nova CSS Premium 1.5** (univers / canvas / typo display).  
